@@ -76,6 +76,10 @@ body.vcms-active.vcms-edit-mode img[data-cms]:hover {
     filter: brightness(0.92);
 }
 
+body.vcms-active.vcms-edit-mode .treinamento-img-overlay {
+    opacity: 1 !important;
+}
+
 /* Badge flutuante ao passar o mouse em imagens no modo edicao */
 .vcms-img-hover-badge {
     position: fixed;

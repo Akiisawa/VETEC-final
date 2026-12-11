@@ -1748,10 +1748,10 @@ header.header-transparent.scrolled .menu-toggle {
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 20px 15px 15px;
-    background: linear-gradient(transparent, rgba(13, 27, 42, 0.85));
-    opacity: 0;
-    transition: opacity 0.4s ease;
+    padding: 28px 16px 14px;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 21, 32, 0.78) 55%, rgba(10, 21, 32, 0.94) 100%);
+    opacity: 0.92;
+    transition: opacity 0.35s ease, background 0.35s ease;
 }
 
 .treinamento-img:hover .treinamento-img-overlay {
@@ -1759,11 +1759,12 @@ header.header-transparent.scrolled .menu-toggle {
 }
 
 .treinamento-img-overlay span {
-    color: var(--white);
+    color: #ffffff;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     display: block;
     line-height: 1.4;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 /* CURSOS REALIZADOS */

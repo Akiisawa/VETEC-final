@@ -1,0 +1,23 @@
+{
+  "liveServer.settings.ignoreFiles": [
+    "**/*.jpg",
+    "**/*.jpeg",
+    "**/*.png",
+    "**/*.webp",
+    "**/*.avif",
+    "**/*.json",
+    "**/img/**",
+    "**/dados/**",
+    ".vscode/**"
+  ],
+  "fiveServer.ignore": [
+    "**/*.jpg",
+    "**/*.jpeg",
+    "**/*.png",
+    "**/*.webp",
+    "**/*.json",
+    "**/img/**",
+    "**/dados/**"
+  ]
+}
+

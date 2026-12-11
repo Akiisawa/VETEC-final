@@ -1,0 +1,530 @@
+/* ============================================================
+   obrigado.css — Página de agradecimento / confirmação
+   ============================================================ */
+
+body.obrigado-page {
+    background: var(--primary-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   HEADER SIMPLES
+   ============================================================ */
+.header-obrigado {
+    background: transparent;
+    box-shadow: none;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.header-obrigado .logo {
+    color: var(--white);
+}
+
+.header-obrigado .logo span {
+    color: var(--accent-muted);
+}
+
+/* ============================================================
+   SEÇÃO PRINCIPAL
+   ============================================================ */
+.obrigado-section {
+    flex: 1;
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Glow decorativo */
+.obrigado-glow {
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, transparent 55%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+
+/* Grade técnica sutil */
+.obrigado-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: radial-gradient(ellipse at center, black 15%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 70%);
+    pointer-events: none;
+}
+
+.obrigado-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.obrigado-content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* ============================================================
+   ÍCONE DE SUCESSO ANIMADO (SVG)
+   ============================================================ */
+.success-icon {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 32px;
+    position: relative;
+}
+
+.success-icon svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.success-circle {
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    animation: circleReveal 0.8s cubic-bezier(0.65, 0, 0.45, 1) 0.3s forwards;
+    filter: drop-shadow(0 0 12px rgba(37, 99, 235, 0.5));
+}
+
+@keyframes circleReveal {
+    to { stroke-dashoffset: 0; }
+}
+
+.success-check {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 70;
+    stroke-dashoffset: 70;
+    animation: checkReveal 0.5s cubic-bezier(0.65, 0, 0.45, 1) 1s forwards;
+    filter: drop-shadow(0 0 8px rgba(147, 197, 253, 0.8));
+}
+
+@keyframes checkReveal {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Pulso do círculo depois da animação */
+.success-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    opacity: 0;
+    animation: successPulse 2.4s ease-out 1.8s infinite;
+}
+
+@keyframes successPulse {
+    0% { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* ============================================================
+   TAG
+   ============================================================ */
+.obrigado-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(37, 99, 235, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    color: var(--accent-muted);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    animation: fadeUp 0.6s ease 1.2s both;
+}
+
+.obrigado-tag i {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   TÍTULO E SUBTÍTULO
+   ============================================================ */
+.obrigado-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+    animation: fadeUp 0.7s ease 1.4s both;
+}
+
+.obrigado-title span {
+    color: var(--accent-muted);
+    position: relative;
+    display: inline-block;
+}
+
+.obrigado-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto 55px;
+    font-weight: 300;
+    animation: fadeUp 0.7s ease 1.6s both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   TIMELINE — O QUE ACONTECE AGORA
+   ============================================================ */
+.obrigado-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+/* Linha horizontal entre os passos (desktop) */
+.obrigado-timeline::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(37, 99, 235, 0.3),
+        rgba(37, 99, 235, 0.3),
+        transparent
+    );
+    z-index: 0;
+    animation: fadeUp 0.6s ease 2s both;
+}
+
+.timeline-step {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 26px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: all 0.35s ease;
+    animation: fadeUp 0.6s ease both;
+}
+
+.timeline-step:nth-child(1) { animation-delay: 2.1s; }
+.timeline-step:nth-child(2) { animation-delay: 2.25s; }
+.timeline-step:nth-child(3) { animation-delay: 2.4s; }
+
+.timeline-step:hover {
+    background: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.3);
+    transform: translateY(-4px);
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    transition: all 0.35s ease;
+}
+
+.timeline-step:hover .step-number {
+    transform: scale(1.1) rotate(-6deg);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.6);
+}
+
+.timeline-step h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.timeline-step p {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ============================================================
+   AÇÕES (CTAs)
+   ============================================================ */
+.obrigado-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease 2.6s both;
+}
+
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25D366 0%, #1EA855 100%);
+    color: var(--white);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+    background: linear-gradient(135deg, #20ba5a 0%, #189947 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(37, 211, 102, 0.45);
+}
+
+.btn-whatsapp i {
+    font-size: 1.15rem;
+}
+
+.obrigado-actions .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.obrigado-actions .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent-muted);
+    transform: translateY(-3px);
+}
+
+.obrigado-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+}
+
+.obrigado-actions .btn i {
+    transition: transform 0.3s ease;
+}
+
+.obrigado-actions .btn:hover i {
+    transform: scale(1.15);
+}
+
+/* ============================================================
+   INFO ADICIONAL
+   ============================================================ */
+.obrigado-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+    animation: fadeUp 0.6s ease 2.8s both;
+}
+
+.obrigado-info i {
+    color: var(--accent-muted);
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.footer-obrigado {
+    background: #08111A;
+    color: #8899AA;
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+}
+
+.footer-obrigado p {
+    margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media(max-width: 992px) {
+    .obrigado-title {
+        font-size: 2.4rem;
+    }
+
+    .obrigado-subtitle {
+        font-size: 1rem;
+    }
+
+    .obrigado-timeline {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Remove linha horizontal no mobile */
+    .obrigado-timeline::before {
+        display: none;
+    }
+
+    .timeline-step {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        text-align: left;
+        padding: 20px 22px;
+    }
+
+    .step-number {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .timeline-step h4 {
+        margin-bottom: 4px;
+    }
+}
+
+@media(max-width: 768px) {
+    .obrigado-section {
+        padding: 55px 0 45px;
+    }
+
+    .obrigado-title {
+        font-size: 2rem;
+    }
+
+    .obrigado-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 40px;
+    }
+
+    .success-icon {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 25px;
+    }
+
+    .obrigado-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .obrigado-actions .btn {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+    }
+
+    .obrigado-tag {
+        font-size: 0.72rem;
+        padding: 7px 15px;
+    }
+}
+
+@media(max-width: 480px) {
+    .obrigado-section {
+        padding: 40px 0 35px;
+    }
+
+    .obrigado-title {
+        font-size: 1.65rem;
+        letter-spacing: -0.5px;
+    }
+
+    .obrigado-subtitle {
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .success-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .timeline-step {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .step-number {
+        width: 36px;
+        height: 36px;
+        font-size: 0.72rem;
+    }
+
+    .timeline-step h4 {
+        font-size: 0.9rem;
+    }
+
+    .timeline-step p {
+        font-size: 0.78rem;
+    }
+
+    .obrigado-actions .btn {
+        padding: 14px 24px;
+        font-size: 0.85rem;
+    }
+
+    .obrigado-info {
+        font-size: 0.72rem;
+        padding: 0 15px;
+        text-align: center;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
